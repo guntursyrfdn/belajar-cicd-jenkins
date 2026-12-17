@@ -1,5 +1,7 @@
 const http = require('http');
+const message = () => 'Hello World';
 
-http.createServer((req, res) => {
-  res.end('Hello World\n');
-}).listen(3000, () => console.log('Running on port 3000'));
+if (require.main === module) {
+  http.createServer((req, res) => res.end(message() + '\n')).listen(3000);
+}
+module.exports = { message };
