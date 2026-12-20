@@ -1,7 +1,4 @@
 const http = require('http');
-const message = () => 'Hello World!';
-
-if (require.main === module) {
-  http.createServer((req, res) => res.end(message() + '\n')).listen(3000);
-}
-module.exports = { message };
+http.createServer((req, res) => {
+  res.end(`Hello World (${process.env.APP_ENV || 'local'})\n`);
+}).listen(3000);

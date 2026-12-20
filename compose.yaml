@@ -3,4 +3,6 @@ services:
     image: ${IMAGE}:${TAG}
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "${PORT}:3000"
+    environment:
+      - APP_ENV=${APP_ENV}
